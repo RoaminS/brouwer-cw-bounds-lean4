@@ -7,10 +7,15 @@ project:
     Self-contained Lean 4 (v4.36.0) formalization of the Johnson-scheme Hahn-polynomial Delsarte
     linear-programming bound, pattern-count integrality cuts, complementation and monotonicity
     theorems, Johnson recursion, and 39 explicit non-existence theorems certifying 37 strict
-    upper-bound improvements relative to Andries Brouwer's public A(n,d,w) constant-weight binary
-    code table (snapshot December 12, 2026, distances d in {6, 10, 12, 14}, lengths n in 20..32;
-    cumulative reduction of 2,057 codewords, including A(28,6,11) from 104,230 to 103,232,
-    A(26,6,11) from 42,017 to 41,483, and A(27,6,11) from 66,078 to 65,756; no interval closed).
+    upper-bound improvements relative to the historical lower/upper_Brouwer values recorded in
+    deliverable/brouwer_updates_v1.csv as transcribed from Andries Brouwer's public A(n,d,w)
+    constant-weight binary code table (aeb.win.tue.nl/codes/Andw.html, snapshot December 12,
+    2026, distances d in {6, 10, 12, 14}, lengths n in 20..32; cumulative reduction of 2,057
+    codewords, including A(28,6,11) from 104,230 to 103,232, A(26,6,11) from 42,017 to 41,483,
+    and A(27,6,11) from 66,078 to 65,756; no interval closed). Because the raw third-party HTML
+    file Andw.html is not redistributed in this repository, standalone verification treats the
+    transcribed CSV historical bounds as inputs and verifies all 36 integer certificates, 3
+    Johnson steps, and 180 mutations mathematically.
   authors:
     - "Romain Kocupyr"
   license: "Apache-2.0"
@@ -66,10 +71,13 @@ scope:
     6 structural theorems (johnson, mono_length, mono_distance, complement_cw, delsarte_identity,
     delsarte) and 39 explicit constant-weight upper-bound theorems (36 direct strengthened
     Delsarte certificates plus 3 Johnson-recursion tightenings) certifying 37 distinct tightened
-    upper bounds on Andries Brouwer's A(n,d,w) table (snapshot 2026-12-12). No lower-bound code
-    constructions are proved, no interval is closed, and improvements are measured strictly
-    relative to the 2026-12-12 snapshot without claiming exhaustive bibliographic priority over
-    unmerged SDP or literature bounds. Zero sorry_count and empty axioms refer specifically to
+    upper bounds relative to the historical lower/upper_Brouwer values recorded in
+    deliverable/brouwer_updates_v1.csv as transcribed from Andries Brouwer's A(n,d,w) table
+    (snapshot 2026-12-12; the raw third-party HTML file Andw.html is not redistributed in this
+    Apache-2.0 repository; its retrieval URL and SHA-256 digest are recorded in README.md, and
+    standalone verification treats the transcribed CSV bounds as historical inputs). No
+    lower-bound code constructions are proved, no interval is closed, and no exhaustive
+    bibliographic priority over unmerged SDP or literature bounds is claimed. Zero sorry_count and empty axioms refer specifically to
     the checked proof modules (Solution.lean, ConstantWeight.lean, ConstantWeight/*.lean);
     Challenge.lean intentionally contains 45 deliberate sorry placeholders as the Palomar audit
     surface.

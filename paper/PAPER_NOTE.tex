@@ -15,12 +15,12 @@
 \title[Formal Lean 4 Upper Bounds for Constant-Weight Codes]{Formal Lean 4 Upper Bounds for Binary Constant-Weight Codes ($37$ Tightened Entries on Brouwer's $A(n, d, w)$ Table)}
 
 \author{Romain Kocupyr}
-\date{December 12, 2026}
+\date{December 12, 2026 (revised December 13, 2026)}
 
 \begin{document}
 
 \begin{abstract}
-We present a self-contained Lean~4 formalization (Lean~\texttt{v4.36.0}, Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) of the Johnson-scheme Hahn-polynomial Delsarte linear-programming bound, pattern-count integrality cuts, complementation, monotonicity, and Johnson recursion for binary constant-weight codes $A(n, d, w)$. Using 36 exact integer dual certificates and three Johnson-recursion steps, we certify 37 strict upper-bound improvements relative to Andries Brouwer's public $A(n, d, w)$ table (\texttt{aeb.win.tue.nl/codes/Andw.html}, snapshot December 12, 2026) across distances $d \in \{6, 10, 12, 14\}$ and lengths $n \in \{20, \dots, 32\}$, reducing cumulative upper bounds by 2,057 codewords (including $A(28, 6, 11) \le 103{,}232$ down from $104{,}230$, $A(26, 6, 11) \le 41{,}483$ down from $42{,}017$, and $A(27, 6, 11) \le 65{,}756$ down from $66{,}078$; no interval closed). All 45 comparator declarations in \texttt{Solution.lean} verify with zero \texttt{sorry} and strictly standard axioms \texttt{\{propext, Classical.choice, Quot.sound\}}, outside the 45 deliberate challenge placeholders in \texttt{Challenge.lean}.
+We present a self-contained Lean~4 formalization (Lean~\texttt{v4.36.0}, Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) of the Johnson-scheme Hahn-polynomial Delsarte linear-programming bound, pattern-count integrality cuts, complementation, monotonicity, and Johnson recursion for binary constant-weight codes $A(n, d, w)$. Using 36 exact integer dual certificates and three Johnson-recursion steps, we certify 37 strict upper-bound improvements relative to the historical \texttt{lower}/\texttt{upper\_Brouwer} values recorded in \texttt{deliverable/brouwer\_updates\_v1.csv} as transcribed from Andries Brouwer's public $A(n, d, w)$ table (\texttt{aeb.win.tue.nl/codes/Andw.html}, snapshot December 12, 2026) across distances $d \in \{6, 10, 12, 14\}$ and lengths $n \in \{20, \dots, 32\}$, reducing cumulative upper bounds by 2,057 codewords (including $A(28, 6, 11) \le 103{,}232$ down from $104{,}230$, $A(26, 6, 11) \le 41{,}483$ down from $42{,}017$, and $A(27, 6, 11) \le 65{,}756$ down from $66{,}078$; no interval closed). Because the raw third-party HTML page \texttt{Andw.html} is not redistributed in the repository, standalone verification treats the transcribed CSV historical bounds as inputs and verifies all 36 integer certificates, three Johnson steps, and 180 mutations mathematically. All 45 comparator declarations in \texttt{Solution.lean} verify with zero \texttt{sorry} and strictly standard axioms \texttt{\{propext, Classical.choice, Quot.sound\}}, outside the 45 deliberate challenge placeholders in \texttt{Challenge.lean}.
 \end{abstract}
 
 \maketitle
@@ -29,10 +29,10 @@ We present a self-contained Lean~4 formalization (Lean~\texttt{v4.36.0}, Mathlib
 
 A binary constant-weight code of length $n$, minimum distance $d$, and weight $w$ is a finite subset $C \subseteq \{0, 1\}^n$ such that every $x \in C$ has Hamming weight $w$ and any two distinct $x, y \in C$ satisfy $d_H(x, y) \ge d$ (equivalently, inner overlap $t = |x \cap y| \le w - d/2$ for even $d$). Let $A(n, d, w)$ denote the maximum cardinality of such a code.
 
-In Lean~4, we formalize six structural laws (\texttt{johnson}: $w A(n, d, w) \le n A(n-1, d, w-1)$, \texttt{mono\_length}, \texttt{mono\_distance}, \texttt{complement\_cw}, \texttt{delsarte\_identity}, and \texttt{delsarte}) together with exact integer pattern-integrality quadratic inequalities: for any coordinate-pattern family and integer threshold $q$, the discrete convexity identity $(N - q)(N - q - 1) \ge 0$ for every integer incidence count $N$ produces valid pairwise-overlap inequalities that strictly strengthen Delsarte's classical Hahn-polynomial LP without introducing any floating-point rounding risk.
+In Lean~4, we formalize six structural laws (\texttt{johnson}: $\texttt{Upper}\,n\,d\,w\,B \Rightarrow \texttt{Upper}\,(n+1)\,d\,(w+1)\,\lfloor(n+1)B/(w+1)\rfloor$, \texttt{mono\_length}, \texttt{mono\_distance}, \texttt{complement\_cw}, \texttt{delsarte\_identity}, and \texttt{delsarte}) together with exact integer pattern-integrality quadratic inequalities: for any coordinate-pattern family and integer threshold $q$, the discrete convexity identity $(N - q)(N - q - 1) \ge 0$ for every integer incidence count $N$ produces valid pairwise-overlap inequalities that strictly strengthen Delsarte's classical Hahn-polynomial LP without introducing any floating-point rounding risk.
 
-\begin{theorem}[37 certified tightenings relative to Brouwer's table]\label{thm:brouwer}
-All 39 explicit constant-weight upper-bound theorems in \texttt{Challenge.lean} (36 direct integer certificates \texttt{cw\_n\_d\_w} plus 3 Johnson tightenings \texttt{cw\_26\_6\_13\_J}, \texttt{cw\_30\_12\_12\_J}, \texttt{cw\_32\_12\_11\_J}) hold unconditionally for all finite constant-weight codes in $\{0, 1\}^n$.
+\begin{theorem}[39 certified constant-weight upper-bound theorems]\label{thm:brouwer}
+All 39 explicit constant-weight upper-bound theorems in \texttt{Challenge.lean} (36 direct integer certificates \texttt{cw\_n\_d\_w} plus 3 Johnson tightenings \texttt{cw\_26\_6\_13\_J}, \texttt{cw\_30\_12\_12\_J}, \texttt{cw\_32\_12\_11\_J}, where $(26, 6, 13)$ and $(32, 12, 11)$ each carry both a direct bound and a strictly tighter Johnson bound, covering 37 distinct cells) hold unconditionally for all finite constant-weight codes in $\{0, 1\}^n$.
 \end{theorem}
 
 \begin{table}[ht]
@@ -40,7 +40,7 @@ All 39 explicit constant-weight upper-bound theorems in \texttt{Challenge.lean} 
 \footnotesize
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
-$(n, d, w)$ & Brouwer (2026-12-12) & Certified upper bound & Gain & Theorem \\
+$(n, d, w)$ & CSV (2026-12-12) & Certified upper bound & Gain & Theorem \\
 \midrule
 $(28, 6, 11)$ & 29,484--104,230 & \textbf{103,232} & 998 & \texttt{cw\_28\_6\_11} \\
 $(26, 6, 11)$ & 12,724--42,017 & \textbf{41,483} & 534 & \texttt{cw\_26\_6\_11} \\
@@ -52,12 +52,12 @@ $(21, 6, 9)$ & 1,186--2,328 & \textbf{2,314} & 14 & \texttt{cw\_21\_6\_9} \\
 $(32, 12, 11)$ & 217--573 & \textbf{564} & 9 & \texttt{cw\_32\_12\_11\_J} \\
 \bottomrule
 \end{tabular}
-\caption{Largest Lean~4 certified reductions relative to Brouwer's $A(n,d,w)$ snapshot (2026-12-12; all 37 cells in \texttt{deliverable/brouwer\_updates\_v1.csv}).}
+\caption{Largest Lean~4 certified reductions relative to the historical values transcribed in \texttt{deliverable/brouwer\_updates\_v1.csv} from the author's December 12, 2026 snapshot of Brouwer's $A(n,d,w)$ table (the third-party HTML file \texttt{Andw.html} is not redistributed; its retrieval URL and SHA-256 digest are recorded in \texttt{README.md}).}
 \end{table}
 
 \section{Formal Verification in Lean 4}
 
-The repository pins Lean~\texttt{v4.36.0} and Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842} using the full \texttt{module} system (\texttt{Challenge.lean} has 144 lines / 4.5~KiB with 45 deliberate \texttt{sorry} placeholders). Verification is reproduced via \texttt{lake exe cache get}, \texttt{lake build}, \texttt{lake comparator --config comparator.json}, and \texttt{python3 -B deliverable/check\_certificates\_v1.py} (checking 36 integer certificates, 3 Johnson steps, and rejecting 180/180 mutations). All 45 declarations in \texttt{Solution.lean} contain zero \texttt{sorry} and depend strictly on \texttt{\{propext, Classical.choice, Quot.sound\}}.
+The repository pins Lean~\texttt{v4.36.0} and Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842} using the full \texttt{module} system (\texttt{Challenge.lean} has 144 lines / 4.5~KiB with 45 deliberate \texttt{sorry} placeholders). Verification is reproduced via \texttt{lake exe cache get}, \texttt{lake build}, \texttt{lake comparator {-}{-}config comparator.json}, and \texttt{python3 -B deliverable/check\_certificates\_v1.py} (checking 36 integer certificates, 3 Johnson steps, and rejecting 180/180 mutations, treating the CSV historical bounds as inputs). All 45 declarations in \texttt{Solution.lean} contain zero \texttt{sorry} and depend strictly on \texttt{\{propext, Classical.choice, Quot.sound\}}.
 
 \begin{thebibliography}{3}
 \bibitem{Delsarte}
