@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formal Lean 4 Upper Bounds for Binary Constant-Weight Codes (37 Tightened Entries on Brouwer's A(n,d,w) Table)"
+  description: >-
+    Self-contained Lean 4 (v4.36.0) formalization of the Johnson-scheme Hahn-polynomial Delsarte
+    linear-programming bound, pattern-count integrality cuts, complementation and monotonicity
+    theorems, Johnson recursion, and 39 explicit non-existence theorems certifying 37 strict
+    upper-bound improvements relative to Andries Brouwer's public A(n,d,w) constant-weight binary
+    code table (snapshot December 12, 2026, distances d in {6, 10, 12, 14}, lengths n in 20..32;
+    cumulative reduction of 2,057 codewords, including A(28,6,11) from 104,230 to 103,232,
+    A(26,6,11) from 42,017 to 41,483, and A(27,6,11) from 66,078 to 65,756; no interval closed).
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["94B65", "05E30"]
+
+sources:
+  - title: "Bounds for Unrestricted Codes, by Linear Programming"
+    authors: ["Philippe Delsarte"]
+    type: "article"
+    relationship: "formalizes"
+    identifier: "https://philippe.delsarte.be/papers/1972_Philips_Res_Repts_27_272-289.pdf"
+  - title: "A New Table of Constant Weight Codes of Length Greater than 28 / Tables of A(n,d,w)"
+    authors: ["Andries E. Brouwer"]
+    type: "web"
+    relationship: "background"
+    identifier: "https://aeb.win.tue.nl/codes/Andw.html"
+  - title: "Strengthening Delsarte's LP bound for constant-weight codes"
+    authors: ["H. Kang", "J.-L. Kim", "P. Toan"]
+    type: "article"
+    relationship: "background"
+    identifier: "arXiv:1108.5104"
+  - title: "Formal Lean 4 Upper Bounds for Binary Constant-Weight Codes (accompanying note paper/PAPER_NOTE.pdf)"
+    authors: ["Romain Kocupyr"]
+    type: "paper"
+    relationship: "formalizes"
+    identifier: "https://github.com/RoaminS/brouwer-cw-bounds-lean4/blob/main/paper/PAPER_NOTE.pdf"
+    license: "Apache-2.0"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity + formal-ag-forge + lean-colab-mcp"
+      models:
+        - "Gemini"
+        - "Codex (GPT-6.3 Astra)"
+  tool_setup: >-
+    Strengthened Delsarte Hahn-polynomial LP with pattern-count integrality cuts and Johnson
+    recursion, exact integer certificate verification, Lean 4 v4.36.0 / Mathlib fc4f59e5
+    formalization, and inter-family adversarial auditing directed by Romain Kocupyr using
+    Antigravity (Gemini) and Codex (GPT-6.3 Astra).
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies 45 comparator declarations in Lean 4 v4.36.0 (Challenge.lean / Solution.lean):
+    6 structural theorems (johnson, mono_length, mono_distance, complement_cw, delsarte_identity,
+    delsarte) and 39 explicit constant-weight upper-bound theorems (36 direct strengthened
+    Delsarte certificates plus 3 Johnson-recursion tightenings) certifying 37 distinct tightened
+    upper bounds on Andries Brouwer's A(n,d,w) table (snapshot 2026-12-12). No lower-bound code
+    constructions are proved, no interval is closed, and improvements are measured strictly
+    relative to the 2026-12-12 snapshot without claiming exhaustive bibliographic priority over
+    unmerged SDP or literature bounds. Zero sorry_count and empty axioms refer specifically to
+    the checked proof modules (Solution.lean, ConstantWeight.lean, ConstantWeight/*.lean);
+    Challenge.lean intentionally contains 45 deliberate sorry placeholders as the Palomar audit
+    surface.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []

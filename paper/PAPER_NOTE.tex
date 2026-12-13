@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\sloppy
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title[Formal Lean 4 Upper Bounds for Constant-Weight Codes]{Formal Lean 4 Upper Bounds for Binary Constant-Weight Codes ($37$ Tightened Entries on Brouwer's $A(n, d, w)$ Table)}
+
+\author{Romain Kocupyr}
+\date{December 12, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained Lean~4 formalization (Lean~\texttt{v4.36.0}, Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) of the Johnson-scheme Hahn-polynomial Delsarte linear-programming bound, pattern-count integrality cuts, complementation, monotonicity, and Johnson recursion for binary constant-weight codes $A(n, d, w)$. Using 36 exact integer dual certificates and three Johnson-recursion steps, we certify 37 strict upper-bound improvements relative to Andries Brouwer's public $A(n, d, w)$ table (\texttt{aeb.win.tue.nl/codes/Andw.html}, snapshot December 12, 2026) across distances $d \in \{6, 10, 12, 14\}$ and lengths $n \in \{20, \dots, 32\}$, reducing cumulative upper bounds by 2,057 codewords (including $A(28, 6, 11) \le 103{,}232$ down from $104{,}230$, $A(26, 6, 11) \le 41{,}483$ down from $42{,}017$, and $A(27, 6, 11) \le 65{,}756$ down from $66{,}078$; no interval closed). All 45 comparator declarations in \texttt{Solution.lean} verify with zero \texttt{sorry} and strictly standard axioms \texttt{\{propext, Classical.choice, Quot.sound\}}, outside the 45 deliberate challenge placeholders in \texttt{Challenge.lean}.
+\end{abstract}
+
+\maketitle
+
+\section{Model and Strengthened Johnson-Scheme Certificates}
+
+A binary constant-weight code of length $n$, minimum distance $d$, and weight $w$ is a finite subset $C \subseteq \{0, 1\}^n$ such that every $x \in C$ has Hamming weight $w$ and any two distinct $x, y \in C$ satisfy $d_H(x, y) \ge d$ (equivalently, inner overlap $t = |x \cap y| \le w - d/2$ for even $d$). Let $A(n, d, w)$ denote the maximum cardinality of such a code.
+
+In Lean~4, we formalize six structural laws (\texttt{johnson}: $w A(n, d, w) \le n A(n-1, d, w-1)$, \texttt{mono\_length}, \texttt{mono\_distance}, \texttt{complement\_cw}, \texttt{delsarte\_identity}, and \texttt{delsarte}) together with exact integer pattern-integrality quadratic inequalities: for any coordinate-pattern family and integer threshold $q$, the discrete convexity identity $(N - q)(N - q - 1) \ge 0$ for every integer incidence count $N$ produces valid pairwise-overlap inequalities that strictly strengthen Delsarte's classical Hahn-polynomial LP without introducing any floating-point rounding risk.
+
+\begin{theorem}[37 certified tightenings relative to Brouwer's table]\label{thm:brouwer}
+All 39 explicit constant-weight upper-bound theorems in \texttt{Challenge.lean} (36 direct integer certificates \texttt{cw\_n\_d\_w} plus 3 Johnson tightenings \texttt{cw\_26\_6\_13\_J}, \texttt{cw\_30\_12\_12\_J}, \texttt{cw\_32\_12\_11\_J}) hold unconditionally for all finite constant-weight codes in $\{0, 1\}^n$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$(n, d, w)$ & Brouwer (2026-12-12) & Certified upper bound & Gain & Theorem \\
+\midrule
+$(28, 6, 11)$ & 29,484--104,230 & \textbf{103,232} & 998 & \texttt{cw\_28\_6\_11} \\
+$(26, 6, 11)$ & 12,724--42,017 & \textbf{41,483} & 534 & \texttt{cw\_26\_6\_11} \\
+$(27, 6, 11)$ & 19,344--66,078 & \textbf{65,756} & 322 & \texttt{cw\_27\_6\_11} \\
+$(26, 6, 13)$ & 16,378--61,174 & \textbf{61,120} & 54 & \texttt{cw\_26\_6\_13\_J} \\
+$(25, 6, 11)$ & 8,761--24,630 & \textbf{24,591} & 39 & \texttt{cw\_25\_6\_11} \\
+$(25, 6, 12)$ & 9,915--30,587 & \textbf{30,560} & 27 & \texttt{cw\_25\_6\_12} \\
+$(21, 6, 9)$ & 1,186--2,328 & \textbf{2,314} & 14 & \texttt{cw\_21\_6\_9} \\
+$(32, 12, 11)$ & 217--573 & \textbf{564} & 9 & \texttt{cw\_32\_12\_11\_J} \\
+\bottomrule
+\end{tabular}
+\caption{Largest Lean~4 certified reductions relative to Brouwer's $A(n,d,w)$ snapshot (2026-12-12; all 37 cells in \texttt{deliverable/brouwer\_updates\_v1.csv}).}
+\end{table}
+
+\section{Formal Verification in Lean 4}
+
+The repository pins Lean~\texttt{v4.36.0} and Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842} using the full \texttt{module} system (\texttt{Challenge.lean} has 144 lines / 4.5~KiB with 45 deliberate \texttt{sorry} placeholders). Verification is reproduced via \texttt{lake exe cache get}, \texttt{lake build}, \texttt{lake comparator --config comparator.json}, and \texttt{python3 -B deliverable/check\_certificates\_v1.py} (checking 36 integer certificates, 3 Johnson steps, and rejecting 180/180 mutations). All 45 declarations in \texttt{Solution.lean} contain zero \texttt{sorry} and depend strictly on \texttt{\{propext, Classical.choice, Quot.sound\}}.
+
+\begin{thebibliography}{3}
+\bibitem{Delsarte}
+P.~Delsarte, \emph{Bounds for unrestricted codes, by linear programming}, Philips Res.\ Repts.\ \textbf{27} (1972), 272--289.
+
+\bibitem{KangKimToan}
+H.~Kang, J.-L.~Kim, and P.~Toan, \emph{Strengthening Delsarte's LP bound for constant-weight codes}, arXiv:1108.5104.
+
+\bibitem{Brouwer}
+A.~E.~Brouwer, \emph{Tables of $A(n, d, w)$}, online database at \url{https://aeb.win.tue.nl/codes/Andw.html} (consulted December 12, 2026).
+\end{thebibliography}
+
+\end{document}
